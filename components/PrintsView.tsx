@@ -9,9 +9,10 @@ import PedidoModal from "./PedidoModal";
 import { versoesDaFoto, tamanhoNaGrade } from "@/lib/fotos";
 
 /* Card de preço. A linha da moldura só aparece se a foto tiver preço de moldura preenchido. */
-function Card({ foto, retrato, onSolicitar }: { foto: any; retrato: boolean; onSolicitar: () => void }) {
+function Card({ foto, pagina, retrato, onSolicitar }: { foto: any; pagina: any; retrato: boolean; onSolicitar: () => void }) {
   if (!foto.tipo || foto.tipo === "nenhum") return null;
   const fineArt = foto.fineArt ?? 200;
+  const fotografica = pagina.precoFotografica ?? 120;   // um preço só, para todas as fotos
   const moldura = typeof foto.moldura === "number" && foto.moldura > 0 ? foto.moldura : null;
   return (
     // o card inteiro abre o pedido; stopPropagation: não amplia a foto nem fecha o zoom
@@ -20,7 +21,7 @@ function Card({ foto, retrato, onSolicitar }: { foto: any; retrato: boolean; onS
       <dl>
         {foto.titulo && <dt className="title" data-tina-field={tinaField(foto, "titulo")}>{foto.titulo}</dt>}
         <dt className="head">impressão</dt>
-        {foto.tipo !== "fineart" && (<><dt>fotográfica</dt><dd>R$ 120</dd></>)}
+        {foto.tipo !== "fineart" && (<><dt>fotográfica</dt><dd data-tina-field={tinaField(pagina, "precoFotografica")}>R$ {fotografica}</dd></>)}
         <dt>fine art</dt><dd data-tina-field={tinaField(foto, "fineArt")}>R$ {fineArt}</dd>
         {moldura !== null && (
           <>
@@ -62,7 +63,7 @@ function arrumarPontos(fotos: any[]): Pontos[] {
   });
 }
 
-function Foto({ foto, pontos, mostrar, onToque, onSolicitar }: { foto: any; pontos: Pontos; mostrar: boolean; onToque: (retrato: boolean) => void; onSolicitar: () => void }) {
+function Foto({ foto, pagina, pontos, mostrar, onToque, onSolicitar }: { foto: any; pagina: any; pontos: Pontos; mostrar: boolean; onToque: (retrato: boolean) => void; onSolicitar: () => void }) {
   const img = useRef<HTMLImageElement>(null);
   const [retrato, setRetrato] = useState(false);
   const medir = () => img.current?.naturalWidth && setRetrato(img.current.naturalHeight > img.current.naturalWidth);
@@ -78,7 +79,7 @@ function Foto({ foto, pontos, mostrar, onToque, onSolicitar }: { foto: any; pont
         {/* versão leve no tamanho da coluna (tools/fotos.mjs); a original pode ter vários MB */}
         <img ref={img} src={leve.src} srcSet={leve.srcSet} sizes={tamanhoNaGrade[foto.coluna || "w4"]}
           alt={foto.alt || ""} loading="lazy" decoding="async" onLoad={medir} />
-        <Card foto={foto} retrato={retrato} onSolicitar={onSolicitar} />
+        <Card foto={foto} pagina={pagina} retrato={retrato} onSolicitar={onSolicitar} />
       </figure>
       {ponto("depois")}
     </>
@@ -97,7 +98,7 @@ export default function PrintsView(props: { data: any; query: string; variables:
     // tablet: 1º toque mostra o card (como o mouseover); 2º toque amplia
     const tablet = matchMedia("(hover: none) and (min-width: 701px)").matches;
     if (tablet && cardTablet !== i) return setCardTablet(i);
-    setZoom({ src: versoesDaFoto(foto.imagem).grande, alt: foto.alt || "", extra: <Card foto={foto} retrato={retrato} onSolicitar={() => { setZoom(null); setPedido(foto); }} /> });
+    setZoom({ src: versoesDaFoto(foto.imagem).grande, alt: foto.alt || "", extra: <Card foto={foto} pagina={p} retrato={retrato} onSolicitar={() => { setZoom(null); setPedido(foto); }} /> });
   };
 
   return (
@@ -108,7 +109,7 @@ export default function PrintsView(props: { data: any; query: string; variables:
         <section className="prints-notas" data-tina-field={tinaField(p, "notas")}><RichText content={p.notas} /></section>
         <section className="prints">
           {(p.fotos || []).map((foto: any, i: number) => (
-            <Foto key={i} foto={foto} pontos={pontosQueCabem[i]} mostrar={cardTablet === i} onToque={(r) => toque(i, foto, r)} onSolicitar={() => setPedido(foto)} />
+            <Foto key={i} foto={foto} pagina={p} pontos={pontosQueCabem[i]} mostrar={cardTablet === i} onToque={(r) => toque(i, foto, r)} onSolicitar={() => setPedido(foto)} />
           ))}
         </section>
       </main>

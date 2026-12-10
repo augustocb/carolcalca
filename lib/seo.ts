@@ -65,7 +65,8 @@ export function pessoa(sobre: { email?: string | null; instagram?: string | null
     alternateName: NOME,
     jobTitle: ["Fotógrafa", "Filmmaker"],
     url: `${SITE}/`,
-    ...(sobre.retrato ? { image: SITE + sobre.retrato } : {}),
+    // no site publicado, o Tina entrega a URL completa do CDN; local, o caminho "/images/…"
+    ...(sobre.retrato ? { image: new URL(sobre.retrato, SITE).href } : {}),
     ...(sobre.email ? { email: `mailto:${sobre.email}` } : {}),
     ...(sobre.instagram ? { sameAs: [sobre.instagram] } : {}),
     address: { "@type": "PostalAddress", addressLocality: "Rio de Janeiro", addressRegion: "RJ", addressCountry: "BR" },

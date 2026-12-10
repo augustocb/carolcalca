@@ -33,9 +33,10 @@ npm run build
 | Componentes (cards, galerias, menu lateral…) | `components/` |
 | Visual e animações | `public/css/style.css`, `public/js/topbar.js`, `public/js/transicao.js` |
 | Fotos | `public/images/` (fotos enviadas pelo painel vão para cá) |
-| Versões leves (geradas na publicação, fora do git) | `public/images/leves/` (prints) e `public/images/capa/` (capa), por `tools/fotos.mjs` e `tools/capa.mjs` |
+| Versões leves (geradas na publicação, fora do git) | `public/images/leves/` (prints e portfolio) e `public/images/capa/` (capa), por `tools/fotos.mjs` e `tools/capa.mjs` |
 
 - Os textos com formatação (bio, descrições) ficam em Markdown dentro dos JSON.
+- O preço da impressão fotográfica é um só, no começo da página de prints no painel.
 - O preço da moldura é opcional: vazio, o card não mostra moldura; preenchido, aparece como acréscimo (+ R$).
 - Cada arquivo em `content/portfolio/` vira uma página (`filmes` → `portfolio`, os demais → `portfolio-<nome>`);
   o campo `ordem` define a posição no menu lateral.
@@ -72,7 +73,7 @@ Cada card dos prints tem um botão “solicitar” que abre um formulário (`com
 O formulário envia para um **Cloudflare Worker** (`servidor/`), que manda o e-mail pelo **Resend**
 para `PEDIDO_PARA`, com “responder para” o e-mail do cliente.
 
-- Configuração do Worker: `servidor/wrangler.toml` (destinatário e remetente).
+- Configuração do Worker: `servidor/wrangler.toml` (destinatário, remetente e limite de 5 envios por minuto por IP).
 - Chave do Resend (segredo, fica só na Cloudflare): `npm run pedido:chave`.
 - Publicar o Worker: `npm run pedido:publicar` (precisa de `npx wrangler login` uma vez).
 - Testar no Mac: `npm run pedido:local` e o site com `NEXT_PUBLIC_PEDIDO_URL=http://localhost:8787` (no `.env.local`).

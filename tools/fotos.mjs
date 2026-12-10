@@ -1,5 +1,5 @@
 /*
- * Gera versões leves das fotos dos prints, antes de cada build.
+ * Gera versões leves das fotos dos prints e do portfolio, antes de cada build.
  *
  * A Carol pode enviar pelo painel a foto no tamanho original da câmera (vários MB);
  * o site mostra versões WebP redimensionadas, escolhidas pelo navegador conforme a tela:
@@ -10,13 +10,19 @@
  * Uso: node tools/fotos.mjs   (os scripts dev, build e build:cloud já rodam isto antes)
  */
 import sharp from "sharp";
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
 
 const LARGURAS = [800, 1200, 1800];
 const PASTA = "/images/leves";
 
-const prints = JSON.parse(readFileSync("content/prints/prints.json", "utf8"));
-const fotos = [...new Set((prints.fotos || []).map((f) => f.imagem).filter(Boolean))];
+const ler = (arquivo) => JSON.parse(readFileSync(arquivo, "utf8"));
+const dosPrints = (ler("content/prints/prints.json").fotos || []).map((f) => f.imagem);
+// galerias (fotos) e livros (capas) de cada área do portfolio
+const doPortfolio = readdirSync("content/portfolio").filter((a) => a.endsWith(".json"))
+  .flatMap((a) => ler(`content/portfolio/${a}`).blocos || [])
+  .flatMap((b) => [...(b.fotos || []).map((f) => f.imagem), ...(b.itens || []).map((i) => i.capa)]);
+// GIF (pode ser animado) e SVG ficam como estão
+const fotos = [...new Set([...dosPrints, ...doPortfolio].filter((f) => f && !/\.(gif|svg)$/i.test(f)))];
 
 mkdirSync("public" + PASTA, { recursive: true });
 const mapa = {};
@@ -28,7 +34,7 @@ for (const fonte of fotos) {
   // nome único a partir do caminho: /images/prints/05.webp → prints-05
   const nome = fonte.replace(/^\/images\//, "").replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]+/g, "-");
   const img = sharp(arquivo).rotate();                 // respeita a orientação gravada pela câmera
-  const { width: larguraOriginal } = await img.metadata();
+  const { width: larguraOriginal } = (await img.metadata()).autoOrient;   // largura já girada
   const larguras = LARGURAS.filter((l, i) => i === 0 || l <= larguraOriginal);
   // original entre dois tamanhos (ex.: 1600 px): inclui uma versão no tamanho dela, para não perder nitidez
   if (larguraOriginal > larguras[larguras.length - 1] && larguraOriginal < LARGURAS[LARGURAS.length - 1]) larguras.push(larguraOriginal);

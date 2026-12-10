@@ -11,6 +11,8 @@
  *   PEDIDO_DE       remetente verificado no Resend (ex.: "Site Carol Calcavecchia <pedidos@carolcalcavecchia.com>")
  *   PEDIDO_ORIGENS  (opcional) endereços que podem enviar, separados por vírgula
  *   PEDIDO_TESTE    (opcional) "1" = não envia, só devolve o e-mail montado (para testes)
+ *
+ * O limite de envios por pessoa é passado por quem hospeda (ver servidor/worker.ts).
  */
 
 export type Env = Record<string, string | undefined>;
@@ -18,6 +20,17 @@ export type Env = Record<string, string | undefined>;
 const SITE = "https://carolcalcavecchia.com";
 const ORIGENS_PADRAO = [SITE, "https://www.carolcalcavecchia.com", "http://localhost:3000"];
 const TIPOS = ["fotográfica", "fine art"];
+const CDN_TINA = "https://assets.tina.io/79f10215-d678-47b1-949e-1c841616e890/";   // fotos deste projeto
+
+/** Só aceita no e-mail uma foto do próprio site (ou do CDN do Tina); qualquer outro endereço é ignorado. */
+function fotoDoSite(endereco: string) {
+  if (!endereco) return "";
+  try {
+    const u = new URL(endereco, SITE);
+    const doSite = ORIGENS_PADRAO.slice(0, 2).includes(u.origin) && u.pathname.startsWith("/images/");
+    return doSite || u.href.startsWith(CDN_TINA) ? u.href : "";
+  } catch { return ""; }
+}
 
 const escapar = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -37,10 +50,14 @@ function cors(origem: string | null, env: Env) {
 const json = (corpo: unknown, status: number, headers: Record<string, string>) =>
   new Response(JSON.stringify(corpo), { status, headers: { ...headers, "Content-Type": "application/json" } });
 
-export async function tratarPedido(req: Request, env: Env): Promise<Response> {
+export async function tratarPedido(
+  req: Request, env: Env, dentroDoLimite?: () => Promise<boolean>,
+): Promise<Response> {
   const h = cors(req.headers.get("Origin"), env);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
   if (req.method !== "POST") return json({ erro: "Método não permitido." }, 405, h);
+  if (dentroDoLimite && !(await dentroDoLimite()))
+    return json({ erro: "Muitos envios seguidos. Espere um minuto." }, 429, h);
 
   let d: any;
   try { d = await req.json(); } catch { return json({ erro: "Pedido inválido." }, 400, h); }
@@ -68,7 +85,7 @@ export async function tratarPedido(req: Request, env: Env): Promise<Response> {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ erro: "Confira o e-mail." }, 400, h);
   if (!foto.id) return json({ erro: "Foto não identificada." }, 400, h);
 
-  const imagem = /^https?:\/\//.test(foto.imagem) ? foto.imagem : foto.imagem ? SITE + foto.imagem : "";
+  const imagem = fotoDoSite(foto.imagem);
   // as fotos do site são WebP grandes (~1 MB), que vários programas de e-mail não mostram;
   // no e-mail vai uma versão JPG de 600 px, convertida pelo wsrv.nl (serviço público de imagens)
   const imagemEmail = imagem

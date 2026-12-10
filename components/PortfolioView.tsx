@@ -5,7 +5,8 @@ import Rodape from "@/components/Rodape";
 import SiteHeader from "./SiteHeader";
 import RichText from "./RichText";
 import Lightbox, { type Zoom } from "./Lightbox";
-import { asset, portfolioHref, videoEmbed } from "@/lib/site";
+import { portfolioHref, videoEmbed } from "@/lib/site";
+import { versoesDaFoto, tamanhoNaGaleria } from "@/lib/fotos";
 
 export type AreaMenu = { filename: string; menu: string; ancoras: { id: string; titulo: string }[] };
 
@@ -21,13 +22,17 @@ const classeArranjo: Record<string, string> = {
 function Galeria({ bloco, ampliar }: { bloco: any; ampliar: (z: Zoom) => void }) {
   const grade = (
     <div className={classeArranjo[bloco.arranjo] || "pf-gallery"} data-tina-field={tinaField(bloco, "fotos")}>
-      {(bloco.fotos || []).map((f: any, i: number) => (
-        <figure key={i} data-tina-field={tinaField(f)}>
-          <img src={asset(f.imagem)} alt={f.alt || ""} loading="lazy"
-            onClick={() => ampliar({ src: asset(f.imagem), alt: f.alt || "" })} />
-          {f.legenda && <figcaption>{f.legenda}</figcaption>}
-        </figure>
-      ))}
+      {(bloco.fotos || []).map((f: any, i: number) => {
+        const leve = versoesDaFoto(f.imagem);
+        return (
+          <figure key={i} data-tina-field={tinaField(f)}>
+            <img src={leve.src} srcSet={leve.srcSet} sizes={tamanhoNaGaleria(bloco.arranjo, i)}
+              alt={f.alt || ""} loading="lazy" decoding="async"
+              onClick={() => ampliar({ src: leve.grande, alt: f.alt || "" })} />
+            {f.legenda && <figcaption>{f.legenda}</figcaption>}
+          </figure>
+        );
+      })}
       {bloco.legenda && bloco.arranjo === "jornadas" && <p className="pf-caption pf-span">{bloco.legenda}</p>}
     </div>
   );
@@ -70,7 +75,7 @@ function Bloco({ bloco, ampliar }: { bloco: any; ampliar: (z: Zoom) => void }) {
           {(bloco.itens || []).map((l: any, i: number) => (
             <article className="pf-film" key={i} data-tina-field={tinaField(l)}>
               <a className="pf-film-img" href={l.link} target="_blank" rel="noopener">
-                <img src={asset(l.capa)} alt={l.capaAlt || ""} loading="lazy" />
+                <img src={versoesDaFoto(l.capa).src} alt={l.capaAlt || ""} loading="lazy" decoding="async" />
               </a>
               <div>
                 <h3>{l.titulo}</h3>

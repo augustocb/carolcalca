@@ -200,6 +200,10 @@ export default defineConfig({
         fields: [
           { type: "rich-text", name: "notas", label: "Texto do começo da página" },
           {
+            type: "number", name: "precoFotografica", label: "Preço da impressão fotográfica (R$)",
+            description: "Vale para todas as fotos vendidas também em impressão fotográfica.",
+          },
+          {
             type: "object",
             name: "fotos",
             label: "Fotos",

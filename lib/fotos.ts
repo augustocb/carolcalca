@@ -2,7 +2,7 @@ import geradas from "./fotos-geradas.json";
 import { asset } from "./site";
 
 /*
- * Versões leves das fotos dos prints, geradas por tools/fotos.mjs (WebP de 800/1200/1800 px).
+ * Versões leves das fotos dos prints e do portfolio, geradas por tools/fotos.mjs (WebP de 800/1200/1800 px).
  * Se a foto ainda não tem versões (enviada pelo painel depois da última publicação), usa a original.
  */
 type Versoes = { versoes: { src: string; largura: number }[] };
@@ -50,3 +50,12 @@ export const tamanhoNaGrade: Record<string, string> = {
   w4: "(max-width: 700px) 100vw, min(50vw, 750px)",
   w3: "(max-width: 700px) 100vw, min(38vw, 565px)",
 };
+
+/** Largura de cada foto das galerias do portfolio, conforme o arranjo (a área de conteúdo tem ~1020 px). */
+export function tamanhoNaGaleria(arranjo: string, i: number) {
+  const [primeira, demais] = ({
+    destaque: [1020, 1020], retratos: [590, 430], familia: [680, 340],
+    jornadas: [680, 340], feiras: [700, 320],
+  } as Record<string, number[]>)[arranjo] || [510, 510];   // duas colunas
+  return `(max-width: 700px) 100vw, ${i === 0 ? primeira : demais}px`;
+}
