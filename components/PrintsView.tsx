@@ -63,7 +63,7 @@ function arrumarPontos(fotos: any[]): Pontos[] {
   });
 }
 
-function Foto({ foto, pontos, mostrar, onToque, onSolicitar }: { foto: any; pontos: Pontos; mostrar: boolean; onToque: (retrato: boolean) => void; onSolicitar: () => void }) {
+function Foto({ foto, pontos, mostrar, onToque, onSolicitar }: { foto: any; pontos: Pontos; mostrar: boolean; onToque: () => void; onSolicitar: () => void }) {
   const img = useRef<HTMLImageElement>(null);
   const [retrato, setRetrato] = useState(false);
   const medir = () => img.current?.naturalWidth && setRetrato(img.current.naturalHeight > img.current.naturalWidth);
@@ -74,7 +74,7 @@ function Foto({ foto, pontos, mostrar, onToque, onSolicitar }: { foto: any; pont
   return (
     <>
       {ponto("antes")}
-      <figure className={`${foto.coluna || "w4"}${mostrar ? " show-price" : ""}`} onClick={() => onToque(retrato)}
+      <figure className={`${foto.coluna || "w4"}${mostrar ? " show-price" : ""}`} onClick={onToque}
         data-tina-field={tinaField(foto)}>
         {/* versão leve no tamanho da coluna (tools/fotos.mjs); a original pode ter vários MB */}
         <img ref={img} src={leve.src} srcSet={leve.srcSet} sizes={tamanhoNaGrade[foto.coluna || "w4"]}
@@ -94,11 +94,18 @@ export default function PrintsView(props: { data: any; query: string; variables:
   const [pedido, setPedido] = useState<any>(null);   // foto do pedido em aberto
   const pontosQueCabem = arrumarPontos(p.fotos || []);
 
-  const toque = (i: number, foto: any, retrato: boolean) => {
+  const toque = (i: number, foto: any) => {
     // tablet: 1º toque mostra o card (como o mouseover); 2º toque amplia
     const tablet = matchMedia("(hover: none) and (min-width: 701px)").matches;
     if (tablet && cardTablet !== i) return setCardTablet(i);
-    setZoom({ src: versoesDaFoto(foto.imagem).grande, alt: foto.alt || "", extra: <Card foto={foto} retrato={retrato} onSolicitar={() => { setZoom(null); setPedido(foto); }} /> });
+    const todas = (p.fotos || []).filter((f: any) => f.imagem);
+    setZoom({
+      i: todas.indexOf(foto),
+      fotos: todas.map((f: any) => ({
+        src: versoesDaFoto(f.imagem).grande, alt: f.alt || "",
+        extra: (retrato: boolean) => <Card foto={f} retrato={retrato} onSolicitar={() => { setZoom(null); setPedido(f); }} />,
+      })),
+    });
   };
 
   return (
@@ -109,12 +116,12 @@ export default function PrintsView(props: { data: any; query: string; variables:
         <section className="prints-notas" data-tina-field={tinaField(p, "notas")}><RichText content={p.notas} /></section>
         <section className="prints">
           {(p.fotos || []).map((foto: any, i: number) => (
-            <Foto key={i} foto={foto} pontos={pontosQueCabem[i]} mostrar={cardTablet === i} onToque={(r) => toque(i, foto, r)} onSolicitar={() => setPedido(foto)} />
+            <Foto key={i} foto={foto} pontos={pontosQueCabem[i]} mostrar={cardTablet === i} onToque={() => toque(i, foto)} onSolicitar={() => setPedido(foto)} />
           ))}
         </section>
       </main>
       <Rodape />
-      <Lightbox zoom={zoom} onClose={() => setZoom(null)} />
+      <Lightbox zoom={zoom} onMudar={setZoom} onClose={() => setZoom(null)} />
       {pedido && <PedidoModal foto={pedido} onClose={() => setPedido(null)} />}
     </>
   );

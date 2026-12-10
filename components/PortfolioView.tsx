@@ -19,7 +19,7 @@ const classeArranjo: Record<string, string> = {
   destaque: "pf-gallery pf-gallery-destaque",
 };
 
-function Galeria({ bloco, ampliar }: { bloco: any; ampliar: (z: Zoom) => void }) {
+function Galeria({ bloco, ampliar }: { bloco: any; ampliar: (foto: any) => void }) {
   const grade = (
     <div className={classeArranjo[bloco.arranjo] || "pf-gallery"} data-tina-field={tinaField(bloco, "fotos")}>
       {(bloco.fotos || []).map((f: any, i: number) => {
@@ -28,7 +28,7 @@ function Galeria({ bloco, ampliar }: { bloco: any; ampliar: (z: Zoom) => void })
           <figure key={i} data-tina-field={tinaField(f)}>
             <img src={leve.src} srcSet={leve.srcSet} sizes={tamanhoNaGaleria(bloco.arranjo, i)}
               alt={f.alt || ""} loading="lazy" decoding="async"
-              onClick={() => ampliar({ src: leve.grande, alt: f.alt || "" })} />
+              onClick={() => ampliar(f)} />
             {f.legenda && <figcaption>{f.legenda}</figcaption>}
           </figure>
         );
@@ -46,7 +46,7 @@ function Galeria({ bloco, ampliar }: { bloco: any; ampliar: (z: Zoom) => void })
   );
 }
 
-function Bloco({ bloco, ampliar }: { bloco: any; ampliar: (z: Zoom) => void }) {
+function Bloco({ bloco, ampliar }: { bloco: any; ampliar: (foto: any) => void }) {
   switch (bloco.__typename) {
     case "PortfolioBlocosTexto":
       return <div className="pf-text" data-tina-field={tinaField(bloco, "corpo")}><RichText content={bloco.corpo} /></div>;
@@ -106,6 +106,12 @@ export default function PortfolioView(props: { data: any; query: string; variabl
   const idx = areas.findIndex((a) => a.filename === props.filename);
   const ant = areas[idx - 1], prox = areas[idx + 1];
 
+  // a foto ampliada navega por todas as fotos das galerias desta página
+  const ampliar = (foto: any) => {
+    const todas = (area.blocos || []).flatMap((b: any) => b?.fotos || []).filter((f: any) => f.imagem);
+    setZoom({ i: todas.indexOf(foto), fotos: todas.map((f: any) => ({ src: versoesDaFoto(f.imagem).grande, alt: f.alt || "" })) });
+  };
+
   // celular: a faixa de áreas abre rolada até a área atual
   useEffect(() => {
     const atual = nav.current?.querySelector<HTMLElement>('a[aria-current="page"]');
@@ -161,7 +167,7 @@ export default function PortfolioView(props: { data: any; query: string; variabl
         <div className="pf-content">
           <section className="pf-section" id={props.filename}>
             <h2 data-tina-field={tinaField(area, "titulo")}>{area.titulo}</h2>
-            {(area.blocos || []).map((b: any, i: number) => <Bloco key={i} bloco={b} ampliar={setZoom} />)}
+            {(area.blocos || []).map((b: any, i: number) => <Bloco key={i} bloco={b} ampliar={ampliar} />)}
           </section>
           <nav className="pf-pager" aria-label="navegar entre as áreas">
             {ant ? <a className="pf-prev" href={portfolioHref(ant.filename)}>{ant.menu}</a> : <span />}
@@ -170,7 +176,7 @@ export default function PortfolioView(props: { data: any; query: string; variabl
         </div>
       </main>
       <Rodape />
-      <Lightbox zoom={zoom} onClose={() => setZoom(null)} />
+      <Lightbox zoom={zoom} onMudar={setZoom} onClose={() => setZoom(null)} />
     </>
   );
 }
