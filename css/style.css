@@ -58,6 +58,8 @@ img { display: block; max-width: 100%; }
   .menu a[href="prints"]    { view-transition-name: nav-prints; }
   .menu a[href="portfolio"] { view-transition-name: nav-portfolio; }
   .menu a[href="sobre"]     { view-transition-name: nav-sobre; }
+  /* celular: o logo não viaja da capa para o topo; só aparece lá, num fade */
+  @media (max-width: 700px) { .home .logo { view-transition-name: none; } }
 
   /* mola suave (passa ~4% do ponto e assenta); cada peça sai num tempo diferente */
   ::view-transition-group(site-logo),
@@ -413,10 +415,71 @@ main { padding: 0 var(--margem); }
   justify-content: center;
   z-index: 50;
   cursor: zoom-out;
+  overflow: hidden;
+  touch-action: pinch-zoom;   /* arrastar para os lados troca de foto, sem rolar a página */
 }
 .lightbox.open { display: flex; }
 .lightbox .price { display: none; }
-.lightbox img { max-width: calc(100vw - 40px); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); object-fit: contain; }
+.lightbox img { max-width: calc(100vw - 128px); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); object-fit: contain; }
+/* trilho com a foto anterior, a atual e a próxima lado a lado; no celular ele segue o dedo */
+.lightbox-trilho { position: absolute; inset: 0; }
+.lightbox-trilho.deslizando { transition: transform .28s ease-out; }
+.lightbox-slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.lightbox-seta, .lightbox-fechar { z-index: 2; }
+.lightbox-foto { position: relative; display: flex; }
+/* sacola no canto da foto (computador): no mouseover o quadrado branco cresce e vira o card.
+   O card já tem o tamanho final, recortado num quadrado de 44px; o recorte se abre no mouseover. */
+.lightbox-sacola {
+  position: absolute; top: 12px; left: 12px; cursor: auto;
+  pointer-events: none;   /* só o quadrado (ou o card aberto) reage ao mouse, não a área em volta */
+  min-width: 44px; min-height: 44px;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .14));   /* sombra que acompanha o recorte */
+}
+.lightbox-sacola:not(:has(.price)) { display: none; }
+.lightbox .lightbox-sacola .price {
+  display: flex; position: static; margin: 0; opacity: 1; width: max-content;
+  clip-path: inset(0 calc(100% - 44px) calc(100% - 44px) 0);
+  transition: clip-path .35s ease;
+}
+.lightbox-sacola .price > * { opacity: 0; transition: opacity .15s; }
+.lightbox-sacola > button {
+  position: absolute; top: 0; left: 0; z-index: 2; pointer-events: auto;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; background: none; color: var(--ink); cursor: pointer;
+  transition: opacity .2s .15s;
+}
+.lightbox .lightbox-sacola:is(:hover, :focus-within) .price { clip-path: inset(0); }
+.lightbox-sacola:is(:hover, :focus-within) .price > * { opacity: 1; transition: opacity .25s .15s; }
+.lightbox-sacola:is(:hover, :focus-within) > button { opacity: 0; pointer-events: none; transition: opacity .1s; }
+@media (hover: none) { .lightbox-sacola:is(:hover, :focus-within) > button { pointer-events: auto; } }   /* toque: não clica direto no card */
+@media (prefers-reduced-motion: reduce) { .lightbox .lightbox-sacola .price { transition: none; } }
+/* setas discretas nas laterais */
+.lightbox-seta {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 56px; height: 96px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; background: none; cursor: pointer;
+  color: #aaa; transition: color .2s;
+}
+.lightbox-seta:hover, .lightbox-seta:focus-visible { color: var(--ink); }
+.lightbox-seta.anterior { left: 4px; }
+.lightbox-seta.proxima { right: 4px; }
+.lightbox-fechar { display: none; }
+/* celular (em pé ou deitado): a foto ampliada só fecha no ×; a mesma regra está em Lightbox.tsx */
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
+  .lightbox { cursor: auto; }
+  .lightbox-slide { padding-top: 48px; }
+  .lightbox-seta, .lightbox-sacola { display: none; }
+  .lightbox-fechar {
+    display: block;
+    position: absolute; top: 4px; right: 6px;
+    width: 44px; height: 44px;                 /* área de toque confortável */
+    border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 34px; line-height: 1; color: var(--ink);
+  }
+  .lightbox img { max-width: calc(100vw - 40px); max-height: calc(100dvh - 88px); }
+}
 
 /* ---------- portfolio ---------- */
 html { scroll-behavior: smooth; }
@@ -616,8 +679,8 @@ html { scroll-behavior: smooth; }
 @media (max-width: 700px) {
   .prints .price { display: none; }
   /* celular: foto ampliada com o card logo abaixo */
-  .lightbox { flex-direction: column; gap: 20px; }
-  .lightbox img { max-height: calc(100dvh - 160px); }
+  .lightbox-slide { flex-direction: column; gap: 20px; }
+  .lightbox-slide:has(.price) img { max-height: calc(100dvh - 220px); }
   .lightbox .price {
     display: flex;
     position: static;
