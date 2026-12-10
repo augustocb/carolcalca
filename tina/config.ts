@@ -200,10 +200,6 @@ export default defineConfig({
         fields: [
           { type: "rich-text", name: "notas", label: "Texto do começo da página" },
           {
-            type: "number", name: "precoFotografica", label: "Preço da impressão fotográfica (R$)",
-            description: "Vale para todas as fotos vendidas também em impressão fotográfica.",
-          },
-          {
             type: "object",
             name: "fotos",
             label: "Fotos",
@@ -250,6 +246,10 @@ export default defineConfig({
               },
               { type: "string", name: "titulo", label: "Título (opcional)" },
               { type: "string", name: "tamanho", label: "Tamanho", description: "ex.: a4, a3, 38 × 13 cm" },
+              {
+                type: "number", name: "fotografica", label: "Preço da impressão fotográfica (R$)",
+                description: "Não aparece nas fotos vendidas só em fine art.",
+              },
               { type: "number", name: "fineArt", label: "Preço do fine art (R$)" },
               {
                 type: "number",

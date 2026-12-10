@@ -36,7 +36,7 @@ npm run build
 | Versões leves (geradas na publicação, fora do git) | `public/images/leves/` (prints e portfolio) e `public/images/capa/` (capa), por `tools/fotos.mjs` e `tools/capa.mjs` |
 
 - Os textos com formatação (bio, descrições) ficam em Markdown dentro dos JSON.
-- O preço da impressão fotográfica é um só, no começo da página de prints no painel.
+- Os preços (fotográfica, fine art e moldura) são definidos foto a foto.
 - O preço da moldura é opcional: vazio, o card não mostra moldura; preenchido, aparece como acréscimo (+ R$).
 - Cada arquivo em `content/portfolio/` vira uma página (`filmes` → `portfolio`, os demais → `portfolio-<nome>`);
   o campo `ordem` define a posição no menu lateral.

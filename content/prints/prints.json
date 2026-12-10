@@ -1,6 +1,5 @@
 {
   "notas": "Para os prints em fine art, os papéis são escolhidos de acordo com a foto. As impressões a laser são em papel fotográfico semi fosco.\n\nPara fotos em outros tamanhos, consulte o orçamento pelo [contato](sobre).\n",
-  "precoFotografica": 120,
   "fotos": [
     {
       "imagem": "/images/prints/32.webp",
@@ -10,6 +9,7 @@
       "tipo": "padrao",
       "titulo": "Mar",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": "também em risografia a3, em duas cores — consultar"
     },
@@ -21,6 +21,7 @@
       "tipo": "padrao",
       "titulo": "Oferendas #1",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -32,6 +33,7 @@
       "tipo": "nenhum",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -43,6 +45,7 @@
       "tipo": "padrao",
       "titulo": "Oferendas #2",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -54,6 +57,7 @@
       "tipo": "padrao",
       "titulo": "Oferendas #3",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -65,6 +69,7 @@
       "tipo": "padrao",
       "titulo": "Oferendas #4",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -76,6 +81,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -87,6 +93,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -98,6 +105,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -109,6 +117,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -120,6 +129,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -131,6 +141,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -142,6 +153,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -153,6 +165,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": "também em risografia a3 — consultar"
     },
@@ -164,6 +177,7 @@
       "tipo": "nenhum",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -175,6 +189,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -186,6 +201,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -197,6 +213,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -208,6 +225,7 @@
       "tipo": "nenhum",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -219,6 +237,7 @@
       "tipo": "fineart",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -230,6 +249,7 @@
       "tipo": "fineart",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -241,6 +261,7 @@
       "tipo": "nenhum",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -252,6 +273,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -263,6 +285,7 @@
       "tipo": "fineart",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -274,6 +297,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -285,6 +309,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -296,6 +321,7 @@
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -307,6 +333,7 @@
       "tipo": "nenhum",
       "titulo": "",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -318,6 +345,7 @@
       "tipo": "padrao",
       "titulo": "Paisagem #2",
       "tamanho": "a4",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -329,6 +357,7 @@
       "tipo": "fineart",
       "titulo": "Paisagem #1",
       "tamanho": "28 × 20 cm",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -340,6 +369,7 @@
       "tipo": "fineart",
       "titulo": "Tríptico Coração",
       "tamanho": "34 × 15 cm",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     },
@@ -351,6 +381,7 @@
       "tipo": "fineart",
       "titulo": "Tríptico Mar",
       "tamanho": "38 × 13 cm",
+      "fotografica": 120,
       "fineArt": 200,
       "nota": ""
     }
