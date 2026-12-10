@@ -413,11 +413,17 @@ main { padding: 0 var(--margem); }
   justify-content: center;
   z-index: 50;
   cursor: zoom-out;
+  overflow: hidden;
   touch-action: pinch-zoom;   /* arrastar para os lados troca de foto, sem rolar a página */
 }
 .lightbox.open { display: flex; }
 .lightbox .price { display: none; }
-.lightbox img { max-width: calc(100vw - 128px); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); object-fit: contain; transition: transform .2s; }
+.lightbox img { max-width: calc(100vw - 128px); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); object-fit: contain; }
+/* trilho com a foto anterior, a atual e a próxima lado a lado; no celular ele segue o dedo */
+.lightbox-trilho { position: absolute; inset: 0; }
+.lightbox-trilho.deslizando { transition: transform .28s ease-out; }
+.lightbox-slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.lightbox-seta, .lightbox-fechar { z-index: 2; }
 .lightbox-foto { position: relative; display: flex; }
 /* sacola no canto da foto (computador): no mouseover o quadrado branco cresce e vira o card.
    O card já tem o tamanho final, recortado num quadrado de 44px; o recorte se abre no mouseover. */
@@ -460,7 +466,8 @@ main { padding: 0 var(--margem); }
 .lightbox-fechar { display: none; }
 /* celular (em pé ou deitado): a foto ampliada só fecha no ×; a mesma regra está em Lightbox.tsx */
 @media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
-  .lightbox { cursor: auto; padding-top: 48px; }
+  .lightbox { cursor: auto; }
+  .lightbox-slide { padding-top: 48px; }
   .lightbox-seta, .lightbox-sacola { display: none; }
   .lightbox-fechar {
     display: block;
@@ -670,8 +677,8 @@ html { scroll-behavior: smooth; }
 @media (max-width: 700px) {
   .prints .price { display: none; }
   /* celular: foto ampliada com o card logo abaixo */
-  .lightbox { flex-direction: column; gap: 20px; }
-  .lightbox:has(.price) img { max-height: calc(100dvh - 220px); }
+  .lightbox-slide { flex-direction: column; gap: 20px; }
+  .lightbox-slide:has(.price) img { max-height: calc(100dvh - 220px); }
   .lightbox .price {
     display: flex;
     position: static;
