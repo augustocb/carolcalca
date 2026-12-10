@@ -222,10 +222,10 @@
       "alt": "Folhas secas na beira do mar",
       "coluna": "w4",
       "ponto": "depois-2",
-      "tipo": "nenhum",
+      "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
-      "fotografica": 120,
+      "fotografica": 80,
       "fineArt": 200,
       "nota": ""
     },
