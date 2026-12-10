@@ -417,6 +417,19 @@ main { padding: 0 var(--margem); }
 .lightbox.open { display: flex; }
 .lightbox .price { display: none; }
 .lightbox img { max-width: calc(100vw - 40px); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); object-fit: contain; }
+.lightbox-fechar { display: none; }
+/* celular (em pé ou deitado): a foto ampliada só fecha no ×; a mesma regra está em Lightbox.tsx */
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
+  .lightbox { cursor: auto; padding-top: 48px; }
+  .lightbox-fechar {
+    display: block;
+    position: absolute; top: 4px; right: 6px;
+    width: 44px; height: 44px;                 /* área de toque confortável */
+    border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 34px; line-height: 1; color: var(--ink);
+  }
+  .lightbox img { max-height: calc(100dvh - 88px); }
+}
 
 /* ---------- portfolio ---------- */
 html { scroll-behavior: smooth; }
@@ -617,7 +630,7 @@ html { scroll-behavior: smooth; }
   .prints .price { display: none; }
   /* celular: foto ampliada com o card logo abaixo */
   .lightbox { flex-direction: column; gap: 20px; }
-  .lightbox img { max-height: calc(100dvh - 160px); }
+  .lightbox:has(.price) img { max-height: calc(100dvh - 220px); }
   .lightbox .price {
     display: flex;
     position: static;
