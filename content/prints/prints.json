@@ -280,7 +280,7 @@
     {
       "imagem": "/images/prints/22.webp",
       "alt": "Braços erguidos contra parede escura",
-      "coluna": "w4",
+      "coluna": "w6",
       "ponto": "nenhum",
       "tipo": "fineart",
       "titulo": "",
@@ -290,10 +290,10 @@
       "nota": ""
     },
     {
-      "imagem": "/images/la-ursa.jpg",
-      "alt": "la ursa tremida",
+      "imagem": "/images/omolu20x20.jpg",
+      "alt": "omolu",
       "coluna": "w5",
-      "ponto": "depois-3",
+      "ponto": "antes-3",
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
@@ -302,10 +302,10 @@
       "nota": ""
     },
     {
-      "imagem": "/images/omolu20x20.jpg",
-      "alt": "omolu",
+      "imagem": "/images/la-ursa.jpg",
+      "alt": "la ursa tremida",
       "coluna": "w5",
-      "ponto": "antes-3",
+      "ponto": "depois-3",
       "tipo": "padrao",
       "titulo": "",
       "tamanho": "a4",
