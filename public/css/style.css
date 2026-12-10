@@ -58,6 +58,8 @@ img { display: block; max-width: 100%; }
   .menu a[href="prints"]    { view-transition-name: nav-prints; }
   .menu a[href="portfolio"] { view-transition-name: nav-portfolio; }
   .menu a[href="sobre"]     { view-transition-name: nav-sobre; }
+  /* celular: o logo não viaja da capa para o topo; só aparece lá, num fade */
+  @media (max-width: 700px) { .home .logo { view-transition-name: none; } }
 
   /* mola suave (passa ~4% do ponto e assenta); cada peça sai num tempo diferente */
   ::view-transition-group(site-logo),
